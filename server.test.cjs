@@ -1,6 +1,6 @@
 const {test}=require('node:test'), assert=require('node:assert/strict');
 const {startServer}=require('./server.cjs');
-async function withServer(options,fn){const s=startServer(options);await new Promise(r=>s.listen(0,'127.0.0.1',r));const root=`http://127.0.0.1:${s.address().port}`;try{await fn(root);}finally{await new Promise(r=>s.close(r));}}
+async function withServer(options,fn){const s=startServer(options);await new Promise(r=>s.listen(0,'0.0.0.0',r));const root=`http://0.0.0.0:${s.address().port}`;try{await fn(root);}finally{await new Promise(r=>s.close(r));}}
 const send=(root,body,headers={})=>fetch(root+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
 const messages=[{role:'user',text:'Saya mahu menulis jurnal'}];
 test('serves the app; does not expose backend files; gives a clear unconfigured API status',()=>withServer({},async root=>{
