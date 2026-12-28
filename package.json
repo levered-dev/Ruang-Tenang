@@ -1,0 +1,8 @@
+{
+  "name": "ruang-tenang-pwa",
+  "version": "4.18.1",
+  "private": true,
+  "description": "PWA Ruang Tenang dan proksi Gemini setempat",
+  "scripts": { "start": "node server.cjs", "test": "node --test server.test.cjs" },
+  "engines": { "node": ">=20" }
+}
